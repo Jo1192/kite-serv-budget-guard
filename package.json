@@ -1,0 +1,1 @@
+{"description":"SERV Graph agent with a hard-capped, human-approved Kite Passport x402 payment step (dry-run by default)","engines":{"node":">=20"},"license":"MIT","name":"kite-serv-budget-guard","scripts":{"demo":"node examples/demo.js","graph":"node examples/print-graph.js","test":"node --test"},"type":"module","version":"0.1.0"}

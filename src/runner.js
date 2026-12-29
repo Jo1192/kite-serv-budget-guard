@@ -6,6 +6,7 @@
 import { evaluateBudget } from './budget.js';
 import { requestKiteSession } from './kite.js';
 import { servGraph } from './graph.js';
+import { createAuditLog, verifyAuditChain } from './audit.js';
 
 export function runBudgetGuard({
   task,
@@ -16,8 +17,8 @@ export function runBudgetGuard({
   spentThisMonthUsdc = 0,
 } = {}) {
   if (!task) throw new TypeError('task is required');
-  const audit = [];
-  const log = (step, detail) => audit.push({ step, detail });
+  const auditLog = createAuditLog();
+  const log = (step, detail) => auditLog.append(step, detail);
 
   log('plan_task', { task, service, quoteUsdc });
   const decision = evaluateBudget({ quoteUsdc, capUsdc, spentThisMonthUsdc, monthlyCapUsdc });
@@ -43,5 +44,13 @@ export function runBudgetGuard({
   }
 
   log('summarize', { outcome });
-  return { graph: servGraph.name, outcome, decision, sessionRequest, audit };
+  const audit = auditLog.entries;
+  return {
+    graph: servGraph.name,
+    outcome,
+    decision,
+    sessionRequest,
+    audit,
+    auditVerification: verifyAuditChain(audit),
+  };
 }

@@ -36,6 +36,10 @@ session (passkey) before any USDC can move.
 - **Live payment is disabled** in this repo (`requestKiteSession(..., {live:true})`
   throws). To pay for real, submit the reviewed request through Kite
   Passport yourself and approve it there.
+- **Tamper-evident audit trail.** Every runner step is appended to a
+  SHA-256 hash-chained log (`src/audit.js`); editing, reordering or
+  dropping an entry breaks `verifyAuditChain()`, so the approver can
+  check the trail instead of trusting it.
 - No API keys, wallets or funds are needed to run the demo or the tests.
 - Zero runtime dependencies (Node ≥ 20 standard library only).
 
